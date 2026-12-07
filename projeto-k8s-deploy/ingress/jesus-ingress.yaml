@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jesus-ingress
+  namespace: app-ns
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: cosme.com.br
+    http:
+      paths:
+      - path: /jesus(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: jesus-service
+            port:
+              number: 80

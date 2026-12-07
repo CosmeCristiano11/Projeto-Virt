@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jesus-deployment
+  namespace: app-ns
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: jesus-app
+  template:
+    metadata:
+      labels:
+        app: jesus-app
+    spec:
+      containers:
+      - name: jesus-nginx
+        image: cosme11cristiano/jesus-nginx:latest
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jesus-service
+  namespace: app-ns
+spec:
+  selector:
+    app: jesus-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
